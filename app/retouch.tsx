@@ -69,7 +69,10 @@ export default function Retouch() {
   const insets = useSafeAreaInsets();
   const [tool, setTool] = useState(4);
   const [size, setSize] = useState(12);
-  const [op, setOp] = useState(70);
+  // Keep a separate strength value for each editing tool so switching tools never overwrites it.
+  const [strengths, setStrengths] = useState<Record<number, number>>({ 0: 70, 1: 70, 2: 50, 3: 60, 4: 65, 5: 70 });
+  const op = strengths[tool] ?? 70;
+  const setOp = (value: number) => setStrengths(current => ({ ...current, [tool]: value }));
   const [revision, setRevision] = useState(0);
   const [undoCount, setUndoCount] = useState(0);
   const [redoCount, setRedoCount] = useState(0);
