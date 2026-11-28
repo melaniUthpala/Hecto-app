@@ -53,8 +53,16 @@ export default function Overlay() {
       if (requestId.current === id) requestId.current += 1;
     };
   }, [sourcePhotoUri, values.bright, values.contrast, values.curves]);
-  const current = useMemo(() => activeStencil ? adjusted(activeStencil.cov, values) : null, [activeStencil, values]);
-  const uri = activeStencil && current ? renderStencilUri(current, activeStencil.color) : null;
+  // Rebuild stencil pixels only when stencil/line/position/opacity values change.
+  // Brightness/contrast/curves affect the reference photo, not this overlay bitmap.
+  const current = useMemo(
+    () => activeStencil ? adjusted(activeStencil.cov, values) : null,
+    [activeStencil?.id, activeStencil?.cov, values.lines, values.align, values.opacity],
+  );
+  const uri = useMemo(
+    () => activeStencil && current ? renderStencilUri(current, activeStencil.color) : null,
+    [activeStencil?.id, activeStencil?.color, current],
+  );
   const title = ['Overlay lines', 'Align', 'Overlay opacity', 'Brightness', 'Contrast', 'Curves'][tool];
   const keys: (keyof Values)[] = ['lines', 'align', 'opacity', 'bright', 'contrast', 'curves'];
   const value = values[keys[tool]];

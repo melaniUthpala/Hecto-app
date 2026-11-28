@@ -69,7 +69,10 @@ export default function Retouch() {
   const insets = useSafeAreaInsets();
   const [tool, setTool] = useState(4);
   const [size, setSize] = useState(12);
-  const [op, setOp] = useState(70);
+  // Keep a separate strength value for each editing tool so switching tools never overwrites it.
+  const [strengths, setStrengths] = useState<Record<number, number>>({ 0: 70, 1: 70, 2: 50, 3: 60, 4: 65, 5: 70 });
+  const op = strengths[tool] ?? 70;
+  const setOp = (value: number) => setStrengths(current => ({ ...current, [tool]: value }));
   const [revision, setRevision] = useState(0);
   const [undoCount, setUndoCount] = useState(0);
   const [redoCount, setRedoCount] = useState(0);
@@ -142,7 +145,11 @@ export default function Retouch() {
     };
     refresh();
   };
-  const imageUri = stencil && covRef.current ? renderStencilUri(covRef.current, stencil.color) : null;
+  // Encoding the PNG is CPU-heavy; cache it so slider/tool UI changes do not re-encode the full image.
+  const imageUri = useMemo(
+    () => stencil && covRef.current ? renderStencilUri(covRef.current, stencil.color) : null,
+    [revision, stencil?.id, stencil?.color, stencil?.cov],
+  );
   const finish = () => {
     if (!stencil || !covRef.current) { router.back(); return; }
     const next = { ...stencil, cov: clone(covRef.current), uri: renderStencilUri(covRef.current, stencil.color), createdAt: Date.now() };
