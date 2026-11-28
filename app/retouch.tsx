@@ -145,7 +145,11 @@ export default function Retouch() {
     };
     refresh();
   };
-  const imageUri = stencil && covRef.current ? renderStencilUri(covRef.current, stencil.color) : null;
+  // Encoding the PNG is CPU-heavy; cache it so slider/tool UI changes do not re-encode the full image.
+  const imageUri = useMemo(
+    () => stencil && covRef.current ? renderStencilUri(covRef.current, stencil.color) : null,
+    [revision, stencil?.id, stencil?.color, stencil?.cov],
+  );
   const finish = () => {
     if (!stencil || !covRef.current) { router.back(); return; }
     const next = { ...stencil, cov: clone(covRef.current), uri: renderStencilUri(covRef.current, stencil.color), createdAt: Date.now() };
