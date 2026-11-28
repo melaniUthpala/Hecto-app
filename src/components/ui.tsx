@@ -163,9 +163,10 @@ export const Screen = ({
             { padding: pad, gap: 16, paddingBottom: 40 },
             style,
           ]}
-          stickyHeaderIndices={[0]}
-          stickyHeaderHiddenOnScroll={false}
-          showsVerticalScrollIndicator={false}
+          showsVerticalScrollIndicator={true}
+          decelerationRate="normal"
+          nestedScrollEnabled
+          overScrollMode="never"
         >
           {children}
         </Animated.ScrollView>
@@ -216,8 +217,9 @@ export const Slider = ({
   const responder = React.useMemo(
     () =>
       PanResponder.create({
-        onStartShouldSetPanResponder: () => true,
-        onMoveShouldSetPanResponder: () => true,
+        onStartShouldSetPanResponder: () => false,
+        onMoveShouldSetPanResponder: (_, gesture) =>
+          Math.abs(gesture.dx) > Math.abs(gesture.dy) * 1.15,
         onPanResponderGrant: (e) => update(e.nativeEvent.locationX),
         onPanResponderMove: (e) => update(e.nativeEvent.locationX),
       }),

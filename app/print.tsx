@@ -13,13 +13,13 @@ const Row = ({ l, v }: { l: string; v: string }) => <View style={{ flexDirection
 
 
 export default function PrintScreen() {
-  const { stencil } = useApp();
+  const { stencil, printer } = useApp();
   const insets = useSafeAreaInsets();
-  const [mirror, setMirror] = useState(true); const [copies, setCopies] = useState(1); const [cm, setCm] = useState(12.8);
+  const [mirror, setMirror] = useState(printer === 'Thermal'); const [copies, setCopies] = useState(1); const [cm, setCm] = useState(12.8);
   const ratio = stencil ? stencil.cov.h / stencil.cov.w : 1;
   const html = () => {
     const one = `<img src="${stencil!.uri}" style="width:${cm}cm;${mirror ? 'transform:scaleX(-1);' : ''}display:block;margin:0 auto 1cm auto;" />`;
-    return `<html><head><meta name="viewport" content="width=device-width, initial-scale=1.0" /></head><body style="margin:0;padding:1cm;background:#fff;">${one.repeat(copies)}</body></html>`;
+    return `<html><head><meta name="viewport" content="width=device-width, initial-scale=1.0" /><style>@page{margin:10mm}html,body{margin:0;padding:0;background:#fff}img{max-width:100%;height:auto;object-fit:contain;page-break-inside:avoid}.copy{page-break-after:always}.copy:last-child{page-break-after:auto}</style></head><body>${Array.from({length:copies},()=>`<div class=\"copy\">${one}</div>`).join('')}</body></html>`;
   };
   const need = () => { if (!stencil) { Alert.alert('Create a stencil first', 'Make a stencil from the Create tab, then print it.'); return true; } return false; };
   const doPrint = async () => { if (need()) return; try { await Print.printAsync({ html: html() }); } catch (e) { Alert.alert('Could not print', String(e)); } };

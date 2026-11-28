@@ -1,4 +1,3 @@
-
 {
   "expo": {
     "name": "Hecto",
@@ -36,10 +35,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#121212"
-      },
-      "permissions": [
-        "android.permission.RECORD_AUDIO"
-      ]
+      }
     },
     "icon": "./assets/icon.png",
     "extra": {

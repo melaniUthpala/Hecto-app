@@ -6,6 +6,7 @@ import { Screen, Footer, H2, Body, Button, StyleCard, CreditPill, Icon, ActionTi
 import { img } from '../../src/assets';
 import { useApp } from '../../src/state';
 import { c, font } from '../../src/theme';
+import { persistPickedImage } from '../../src/stencil/files';
 
 const STYLES = [
   { k: 'Linework', desc: 'Single-weight lines that trace every edge.', time: 'Good for lettering', s: img.sampleOutline },
@@ -22,7 +23,10 @@ export default function Create() {
         if (!perm.granted) { Alert.alert('Camera permission needed', 'Allow camera access in Settings, or choose from gallery.'); return; }
       }
       const r = cam ? await ImagePicker.launchCameraAsync({ quality: 1 }) : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
-      if (!r.canceled) setPhotoUri(r.assets[0].uri);
+      if (!r.canceled) {
+        const savedUri = await persistPickedImage(r.assets[0].uri, 'hecto-reference');
+        setPhotoUri(savedUri);
+      }
     } catch (e) { Alert.alert('Could not open photos', String(e)); }
   };
   const choose = () => Alert.alert('Add a reference photo', undefined, [
@@ -55,7 +59,7 @@ export default function Create() {
         <Body style={{ fontSize: 14 }}>Every style costs 1 credit. The samples show the same rose in each style.</Body>
         {STYLES.map((s) => <StyleCard key={s.k} title={s.k} desc={s.desc} time={s.time} sample={s.s} selected={style === s.k} onPress={() => setStyle(s.k)} />)}
         <Text style={{ ...font(700, 16), color: c.text, marginTop: 4 }}>See it on skin first</Text>
-        <Body style={{ fontSize: 14 }}>Try On in 3D, on a photo, or with Real View.</Body>
+        <Body style={{ fontSize: 14 }}>Try On with a placement preview or on your own photo.</Body>
         <ActionTile icon="body" label="Open Try On" href="/(tabs)/tryon" />
       </Screen>
       <Footer>

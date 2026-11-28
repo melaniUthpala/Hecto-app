@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Alert, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { Screen, H2, Seg, StencilTile, CreditPill, Icon } from '../../src/components';
 import { img } from '../../src/assets';
@@ -25,10 +25,10 @@ export default function Library() {
       </View>
       <Seg options={tabs} active={f} onChange={setF} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-        {list.map((s) => <View key={s.id} style={{ width: '47.5%' }}><StencilTile img={s.img} title={s.title} meta={s.meta} num={s.num} onPress={() => { if (s.mine) openStencil(s.id); router.push('/result'); }} /></View>)}
+        {list.map((s) => <View key={s.id} style={{ width: '47.5%' }}><StencilTile img={s.img} title={s.title} meta={s.meta} num={s.num} onPress={() => { if (s.mine) { openStencil(s.id); router.push('/result'); } else { Alert.alert('Sample stencil', 'This is an inspiration sample. Create your own stencil from the Create tab to edit, export, or print it.'); } }} /></View>)}
       </View>
       {list.length === 0 ? <Text style={{ ...font(500, 15), color: c.muted, textAlign: 'center' }}>No stencils match.</Text> : null}
-      {history.length === 0 ? <Text style={{ ...font(500, 13.5), color: c.muted, textAlign: 'center' }}>Your own stencils appear here after you create one. They are kept until the app is closed.</Text> : null}
+      {history.length === 0 ? <Text style={{ ...font(500, 13.5), color: c.muted, textAlign: 'center' }}>Your own stencils appear here after you create one. They are saved on this device and remain available when you reopen Hecto.</Text> : null}
     </Screen>
   );
 }

@@ -13,6 +13,7 @@ export default function Generating() {
 
   const run = async () => {
     if (!photoUri) { setErr('Add a reference photo first.'); return; }
+    if (credits < 1) { setErr('You do not have enough credits. Open the credit page to check available purchase options.'); router.replace('/paywall'); return; }
     try {
       setErr(null); setStep(0); setP(6); await tick();
       const { gray, w, h } = await photoToGray(photoUri, 640);

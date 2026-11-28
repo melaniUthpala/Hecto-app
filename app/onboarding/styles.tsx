@@ -10,14 +10,14 @@ export default function Styles() {
       <Screen>
         <OnbTop step={2} />
         <View style={{ flexDirection: 'row', gap: 10 }}>
-          {[['3D', img.body.forearm, 'cube'], ['Photo', img.tryon.forearm, 'camera'], ['Real View', img.tryon.back, 'wand']].map(([t, src, ic]: any) => (
+          {[['Placement', img.body.forearm, 'body'], ['Photo', img.tryon.forearm, 'camera'], ['Photo preview', img.tryon.back, 'image']].map(([t, src, ic]: any) => (
             <View key={t} style={{ flex: 1, borderRadius: 14, overflow: 'hidden', backgroundColor: c.surface, borderWidth: 1, borderColor: c.line }}>
               <Image source={src} style={{ width: '100%', height: 150 }} />
               <View style={{ padding: 10, flexDirection: 'row', gap: 6, alignItems: 'center' }}><Icon name={ic} size={15} color={c.primaryLight} /><Text style={{ ...font(700, 14), color: c.text }}>{t}</Text></View>
             </View>))}
         </View>
         <H1>See it on skin before the needle</H1>
-        <Body>Spin it on a 3D body part, place it on a real photo, or make a realistic Real View preview for your client.</Body>
+        <Body>Preview a sample placement, position your stencil on a photo using on-device controls, and prepare a print-ready design.</Body>
       </Screen>
       <Footer>
         <Button label="Set up Hecto for me" href="/onboarding/role" />

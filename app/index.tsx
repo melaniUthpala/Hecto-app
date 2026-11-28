@@ -13,7 +13,7 @@ export default function Welcome() {
             <View style={{ width: 30, height: 30, borderRadius: 8, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}><Icon name="pen" size={17} color="#fff" /></View>
             <Text style={{ ...font(800, 21), color: c.text, letterSpacing: -0.6 }}>hecto</Text>
           </View>
-          <Text style={{ ...font(600, 14.5), color: c.muted }}>Sign in</Text>
+          <Text style={{ ...font(600, 13), color: c.muted }}>ON-DEVICE WORKSPACE</Text>
         </View>
         <BeforeAfter before={img.rosePhoto} after={img.roseViolet} height={330} />
         <View style={{ gap: 10 }}>

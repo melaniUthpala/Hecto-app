@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 import { Screen, Footer, H1, Body, Button, OnbTop, Icon } from '../../src/components';
 import { c, font } from '../../src/theme';
 
-const ROWS = [['sparkle', 'Starting style', 'Crosshatch · bold lines, high detail'], ['print', 'Output', 'Thermal · mirrored · true size'], ['palette', 'Line colour', 'Purple, like transfer paper'], ['body', 'For your clients', 'Try On and Real View previews']];
+const ROWS = [['sparkle', 'Starting style', 'Crosshatch · bold lines, high detail'], ['print', 'Output', 'Thermal · mirrored · true size'], ['palette', 'Line colour', 'Purple, like transfer paper'], ['body', 'For your clients', 'Placement and photo previews']];
 export default function Plan() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>

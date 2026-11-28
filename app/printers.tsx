@@ -1,24 +1,25 @@
-import React, { useState } from 'react';
-import { Text, View } from 'react-native';
-import { Screen, H2, IconButton, Seg, Group, ListRow, Icon } from '../src/components';
+import React from 'react';
+import { Alert, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Screen, H2, IconButton, Button, Group, ListRow, Body, Icon } from '../src/components';
 import { c, font } from '../src/theme';
 
-const P = [['bt', 'Thermal stencil printer', 'Bluetooth · thermal paper', 'Ready'], ['wifi', 'Studio inkjet', 'Wi-Fi · AirPrint', 'Ready'], ['wifi', 'Front desk laser', 'Wi-Fi · AirPrint', 'Busy']];
 export default function Printers() {
-  const [f, setF] = useState(0);
-  const list = P.filter((p) => f === 0 || (f === 1 ? p[0] === 'wifi' : p[0] === 'bt'));
   return (
     <Screen>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}><IconButton icon="chev_l" label="Back" /><H2>Choose a printer</H2></View>
-      <View><Text style={{ ...font(700, 16), color: c.text }}>Searching for printers</Text><Text style={{ ...font(500, 13.5), color: c.muted }}>On your Wi-Fi network and over Bluetooth</Text></View>
-      <Seg options={['All', 'Wi-Fi', 'Bluetooth']} active={f} onChange={setF} />
-      <Text style={{ ...font(700, 14), color: c.muted }}>Found nearby · {list.length}</Text>
+      <View style={{ padding: 14, borderRadius: 14, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+        <Icon name="print" size={24} color={c.primaryLight} />
+        <View style={{ flex: 1, gap: 4 }}><Text style={{ ...font(700, 15), color: c.text }}>Use your phone's print service</Text><Body style={{ fontSize: 13 }}>Hecto opens the Android system print dialog. Printers available to your phone will appear there.</Body></View>
+      </View>
+      <Text style={{ ...font(700, 15), color: c.muted }}>Before printing</Text>
       <Group>
-        {list.map(([i, t, s, st], k) => (
-          <ListRow key={t} icon={i} title={t} sub={`${s} · ${st}`} href={st === 'Ready' ? '/print' : undefined} last={k === list.length - 1} />))}
+        <ListRow icon="wifi" title="Wi-Fi printer" sub="Connect your phone and printer to the same network" onPress={() => Alert.alert('Wi-Fi printer', 'Connect both devices to the same Wi-Fi network, then open the Android print dialog.')} />
+        <ListRow icon="bt" title="Bluetooth printer" sub="Pair the printer in Android Bluetooth settings first" onPress={() => Alert.alert('Bluetooth printer', 'Pair your printer in Android Settings first. Then check whether it appears in the system print dialog.')} />
+        <ListRow icon="gear" title="Print size and transfer options" sub="Set stencil width, copies and mirror mode" href="/print" last />
       </Group>
-      <Text style={{ ...font(700, 14), color: c.muted }}>Other options</Text>
-      <Group><ListRow icon="plus" title="Add printer by IP address" sub="For printers not found automatically" last /></Group>
+      <Button label="Open print settings" icon="print" onPress={() => router.push('/print')} />
+      <Text style={{ ...font(500, 12.5), color: c.muted, lineHeight: 18 }}>Hecto does not scan nearby printers directly. The Android print dialog handles printer discovery and connection.</Text>
     </Screen>
   );
 }

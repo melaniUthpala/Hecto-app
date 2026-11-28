@@ -1,0 +1,9 @@
+HECTO FINAL BUILD
+
+1. Extract the full Hecto project folder from this ZIP.
+2. Double-click BUILD_APK.bat.
+3. The script installs dependencies, runs the TypeScript check, and starts the EAS Android preview APK build.
+4. If EAS asks you to log in, use the Hecto owner's Expo account. Do not create a new Expo project or replace the Android keystore.
+5. When the cloud build completes, download the APK from the EAS build page.
+
+Do not run npm audit fix --force. The reported moderate dependency audit warnings do not need a forced breaking upgrade for this build.

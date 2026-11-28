@@ -21,8 +21,9 @@ type Props = {
 
 /**
  * Touch-friendly before/after comparison.
- * Coordinates are measured in window space so touches that begin on child
- * images still map to the correct position inside the comparison frame.
+ * The frame's window position is measured on layout (not on touch start).
+ * Dragging then uses the initial page coordinate and gesture delta, keeping
+ * the divider aligned with the finger even when a child image receives the touch.
  */
 export function BeforeAfter({
   before,
@@ -33,9 +34,10 @@ export function BeforeAfter({
 }: Props) {
   const [width, setWidth] = useState(0);
   const [position, setPosition] = useState(() => clamp(split));
-  const frameRef = useRef<any>(null);
-  const frameLeft = useRef(0);
   const widthRef = useRef(0);
+  const frameLeft = useRef(0);
+  const frameMeasured = useRef(false);
+  const frameRef = useRef<any>(null);
   const positionRef = useRef(clamp(split));
   const dragStart = useRef(0);
 
@@ -52,17 +54,6 @@ export function BeforeAfter({
     setPosition(value);
   };
 
-  const measureFrame = () => {
-    frameRef.current?.measureInWindow((x) => {
-      frameLeft.current = x;
-    });
-  };
-
-  const positionFromPageX = (pageX: number) => {
-    if (!widthRef.current) return positionRef.current;
-    return ((pageX - frameLeft.current) / widthRef.current) * 100;
-  };
-
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
@@ -72,16 +63,18 @@ export function BeforeAfter({
       onMoveShouldSetPanResponderCapture: (_, gesture) =>
         Math.abs(gesture.dx) > Math.abs(gesture.dy),
       onPanResponderGrant: (event: GestureResponderEvent) => {
-        measureFrame();
-        const next = positionFromPageX(event.nativeEvent.pageX);
-        dragStart.current = next;
+        const localX = frameMeasured.current ? event.nativeEvent.pageX - frameLeft.current : event.nativeEvent.locationX;
+        const next = widthRef.current ? (localX / widthRef.current) * 100 : positionRef.current;
+        dragStart.current = clamp(next);
         updatePosition(next);
       },
       onPanResponderMove: (_, gesture: PanResponderGestureState) => {
-        updatePosition(positionFromPageX(gesture.moveX));
+        if (!widthRef.current) return;
+        updatePosition(dragStart.current + (gesture.dx / widthRef.current) * 100);
       },
       onPanResponderRelease: (_, gesture: PanResponderGestureState) => {
-        updatePosition(positionFromPageX(gesture.moveX));
+        if (!widthRef.current) return;
+        updatePosition(dragStart.current + (gesture.dx / widthRef.current) * 100);
       },
       onPanResponderTerminate: () => {
         dragStart.current = positionRef.current;
@@ -95,7 +88,7 @@ export function BeforeAfter({
     const nextWidth = event.nativeEvent.layout.width;
     widthRef.current = nextWidth;
     setWidth(nextWidth);
-    requestAnimationFrame(measureFrame);
+
   };
 
   const revealWidth = (width * position) / 100;

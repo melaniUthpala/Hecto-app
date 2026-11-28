@@ -25,7 +25,7 @@ export default function DemoPick() {
       </Screen>
       <Footer>
         <Button label="Make the stencil" href="/onboarding/demo-make" />
-        <Button label="Use my own photo" href="/onboarding/demo-make" variant="ghost" icon="camera" size="medium" />
+        <Button label="Use my own photo" href="/onboarding/camera" variant="ghost" icon="camera" size="medium" />
       </Footer>
     </View>
   );

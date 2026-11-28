@@ -1,0 +1,34 @@
+HECTO — CONSOLIDATED FUNCTIONAL UPDATE
+
+This update consolidates the earlier functional fixes and adds fixes found during a full source review.
+
+WORKING ON-DEVICE FEATURES
+- Create a stencil from a camera/gallery photo using the local image-processing engine.
+- Linework, Shading and Crosshatch stencil generation.
+- Real pixel-level Brush, Eraser, Lighten, Darken and enclosed-area Fill tools.
+- Curves adjustment, Undo and Redo in Touch-up.
+- Skin Overlay line density, horizontal alignment and opacity adjustments.
+- Skin Overlay Brightness, Contrast and Curves now process the actual reference-photo RGB pixels, not only the displayed slider value. Save writes the processed photo and adjusted stencil back to the local project.
+- Before/After comparison slider uses local frame coordinates and drag deltas, avoiding the asynchronous measure-position issue.
+- Photo Try On supports camera/gallery photos, moving, mirroring, size and opacity adjustment.
+- Try On PNG export composites the selected photo and stencil into one flattened PNG.
+- Stencil-only PNG export, print dialog and PDF export.
+- Printer type, line colour, style, credits and up to five recent stencils persist in local app storage.
+- Reference and Try On photos selected from the picker are copied into app-private document storage.
+- Added local Help and Privacy/Usage information screens.
+- Ideas is explicitly a searchable curated offline inspiration library, not an AI image generator.
+- The app waits for local data hydration before exposing screens, preventing a new edit being overwritten by the initial restore.
+- Package lock now includes the AsyncStorage package already imported by app state and declares expo-file-system as a direct dependency.
+
+EXTERNAL SERVICES THAT CANNOT BE TURNED ON WITHOUT OWNER ACCOUNTS / CONFIGURATION
+- Google Play Billing / real credit purchases: requires the app owner's Play Console billing products and a verified purchase flow.
+- User sign-in / cloud sync: requires an authentication provider and backend configuration.
+- Cloud AI image generation / AI skin rendering: requires a chosen provider, credentials, privacy disclosures and backend integration. This build uses local processing and a local inspiration library instead.
+- Additional UI languages: only English strings are currently shipped.
+- Support email / published legal policy: app-owner contact details and legally reviewed public policy URLs are not present in the supplied project.
+
+VALIDATION LIMITS
+- Source-level syntax was checked for the changed TypeScript/TSX files. The working container has no installed project node_modules and external package registry access is unavailable, so a complete Expo type-check, Android native build and physical-device runtime test could not be performed here.
+- Do not describe this archive as a device-tested APK. It is the consolidated source project ready for the app owner's final dependency installation, EAS build and real-device QA.
+- Final static checks in the working container: all 49 TypeScript/TSX files parsed with zero syntax diagnostics; package.json and package-lock root dependency declarations match; all statically referenced image assets exist; all discovered app routes resolve; the custom PNG encoder passed a generated-PNG decode test.
+- A one-click Windows BUILD_APK.bat is included. It runs npm install, npx tsc --noEmit, then eas build -p android --profile preview. It stops if any step fails.
